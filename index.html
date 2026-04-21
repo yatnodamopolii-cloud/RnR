@@ -68,7 +68,7 @@
             padding: 12px;
             border: 1px solid #ddd;
             border-radius: 8px;
-            font-size: 16px; /* Mencegah auto-zoom di iPhone */
+            font-size: 16px; 
         }
 
         textarea {
@@ -152,28 +152,24 @@
     </form>
 
     <div class="footer">
-        &copy; 2023 R&N Delivery. All Rights Reserved.
+        &copy; 2024 R&N Delivery. All Rights Reserved.
     </div>
 </div>
 
 <script>
     function kirimWhatsApp() {
-        // KONFIGURASI: Ganti dengan nomor WhatsApp Anda (Gunakan kode negara, misal 62)
-        const nomorWA = "6281234567890"; 
+        const nomorWA = "6281234567890"; // Pastikan ganti ke nomor Anda
 
-        // Ambil data dari form
         const nama = document.getElementById('nama').value;
         const alamat = document.getElementById('alamat').value;
         const menu = document.getElementById('menu').value;
         const pedas = document.getElementById('pedas').value;
 
-        // Validasi sederhana
-        if (nama === "" || alamat === "" || menu === "") {
-            alert("Harap lengkapi semua data pesanan!");
+        if (!nama || !alamat || !menu) {
+            alert("Harap lengkapi Nama, Alamat, dan Menu!");
             return;
         }
 
-        // Susun pesan
         const pesan = `Halo R&N Delivery, saya ingin memesan MIE OJO:\n\n` +
                       `*Nama:* ${nama}\n` +
                       `*Alamat:* ${alamat}\n` +
@@ -181,10 +177,7 @@
                       `*Level Pedas:* ${pedas}\n\n` +
                       `Mohon segera diproses ya, terima kasih!`;
 
-        // URL WhatsApp API
         const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-
-        // Buka di jendela baru
         window.open(url, '_blank');
     }
 </script>
