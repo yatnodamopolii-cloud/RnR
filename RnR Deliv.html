@@ -174,15 +174,15 @@
         }
 
         // Susun pesan
-        const pesan = `Halo R&N Delivery, saya ingin memesan MIE OJO:%0A%0A` +
-                      `*Nama:* ${nama}%0A` +
-                      `*Alamat:* %0A` +
-                      `*Menu:* %0A` +
-                      `*Level Pedas:* %0A%0A` +
+        const pesan = `Halo R&N Delivery, saya ingin memesan MIE OJO:\n\n` +
+                      `*Nama:* ${nama}\n` +
+                      `*Alamat:* ${alamat}\n` +
+                      `*Menu:* ${menu}\n` +
+                      `*Level Pedas:* ${pedas}\n\n` +
                       `Mohon segera diproses ya, terima kasih!`;
 
         // URL WhatsApp API
-        const url = `<https://wa.me/?text=>`;
+        const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
 
         // Buka di jendela baru
         window.open(url, '_blank');
