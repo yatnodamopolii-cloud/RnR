@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>R&N Delivery - Pesan MIE OJO</title>
+    <title>R&N Delivery</title>
     <style>
         :root {
             /* Light Mode Colors */
@@ -43,11 +43,23 @@
         }
 
         body {
-            background-color: var(--body-bg-color);
+            background: linear-gradient(rgba(244, 247, 246, 0.85), rgba(244, 247, 246, 0.85)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: var(--body-text-color);
             line-height: 1.6;
             padding: 20px;
             transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for dark mode */
+        }
+
+        body.dark-mode {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
         .container {
@@ -170,7 +182,9 @@
 <div class="container">
     <div class="header">
         <h1>R&N Delivery</h1>
-        <p>Selamat datang di RnR Delivery</p> 
+        <p>SELAMAT DATANG, AREA PENGANTARAN HANYA KOTAMOBAGU</p>
+        <p>BIAYA ONGKIR 5000 </p>
+        <P><STROng>JAM OPERASIONAL: 08:00 - 20:00</STROng></P> 
         <button id="darkModeToggle" class="dark-mode-toggle">Mode Malam</button>
     </div>
 
