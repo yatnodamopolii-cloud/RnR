@@ -149,6 +149,14 @@
             background-color: var(--accent-color);
         }
 
+        #addOrderItem {
+            background-color: var(--secondary-color);
+        }
+
+        body.dark-mode #addOrderItem {
+            background-color: var(--accent-color);
+        }
+
         .footer {
             text-align: center;
             margin-top: 20px;
@@ -177,29 +185,10 @@
             <textarea id="alamat" placeholder="Alamat lengkap (beserta patokan)" required></textarea>
         </div>
 
-        <div class="form-group">
-            <label for="menu">Pilih Pesanan</label>
-            <select id="menu" required>
-                <option value="">-- Pilih Menu --</option>
-                <option value="MIE OJO">MIE OJO (14000)</option>
-                <option value="MIE TEBAL">MIE TEBAL (14000)</option>
-                <option value="AYAM GEPREK">AYAM GEPREK (15000)</option>
-                <option value="BANANA ROLL">BANANA ROLL (12000)</option>
-
-            </select>
+        <div id="orderItemsContainer">
+            <!-- Dynamic order items will be added here -->
         </div>
-
-        <div class="form-group">
-            <label for="pedas">Pesanan Tambahan</label>
-            <select id="pedas" required>
-                <option value="">-- Pilih Menu Dahulu --</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="qty">Jumlah Pesanan (Qty)</label>
-            <input type="number" id="qty" min="1" value="1" required>
-        </div>
+        <button type="button" id="addOrderItem" class="btn-order" style="margin-bottom: 20px;">Tambah Item Lain</button>
 
         <button type="button" class="btn-order" onclick="kirimWhatsApp()">
             <span>Pesan via WhatsApp</span>
@@ -212,52 +201,120 @@
 </div>
 
 <script>
-    const menuSelect = document.getElementById('menu');
-    const extraSelect = document.getElementById('pedas');
+    const orderItemsContainer = document.getElementById('orderItemsContainer');
+    const addOrderItemButton = document.getElementById('addOrderItem');
 
     const extraOptions = {
         "MIE OJO": ["Kentang goreng (10000)", "Kaldu (5000)", "Bawang Goreng (5000)"],
-        "MIE TEBAL": ["Kentang goreng(10000)", "Kaldu(5000)", " Bawang Goreng(5000)"],
-        "AYAM GEPREK": ["Tambah Nasi(5000)"],
-        "BANANA ROLL": ["Topping Cokelat(3000)", "Topping Coklat Keju(5000)", "Topping Tiramissu(3000)"]
+        "MIE TEBAL": ["Kentang goreng (10000)", "Kaldu (5000)", "Bawang Goreng (5000)"],
+        "AYAM GEPREK": ["Tambah Nasi (5000)"],
+        "BANANA ROLL": ["Topping Cokelat (3000)", "Topping Coklat Keju (5000)", "Topping Tiramissu (3000)", "Mix All Topping (8000)"]
     };
 
-    menuSelect.addEventListener('change', function() {
-        const selectedMenu = this.value;
-        extraSelect.innerHTML = '<option value="">-- Pilih Tambahan --</option>';
+    function createOrderItemRow() {
+        const itemRow = document.createElement('div');
+        itemRow.classList.add('order-item-row');
+        itemRow.innerHTML = `
+            <hr style="margin: 20px 0; border-color: var(--input-border-color);">
+            <div class="form-group">
+                <label>Pilih Pesanan</label>
+                <select class="menu-item-select" required>
+                    <option value="">-- Pilih Menu --</option>
+                    <option value="MIE OJO">MIE OJO (14000)</option>
+                    <option value="MIE TEBAL">MIE TEBAL (14000)</option>
+                    <option value="AYAM GEPREK">AYAM GEPREK (15000)</option>
+                    <option value="BANANA ROLL">BANANA ROLL (12000)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pesanan Tambahan Khusus</label>
+                <select class="extra-item-select">
+                    <option value="">-- Pilih Menu Dahulu --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Pesanan (Qty)</label>
+                <input type="number" class="qty-item-input" min="1" value="1" required>
+            </div>
+            <button type="button" class="btn-remove-item" style="background-color: #e74c3c; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 5px;">Hapus Item</button>
+        `;
 
-        if (extraOptions[selectedMenu]) {
-            extraOptions[selectedMenu].forEach(opt => {
-                const option = document.createElement('option');
-                option.value = opt;
-                option.textContent = opt;
-                extraSelect.appendChild(option);
-            });
-        } else {
-            extraSelect.innerHTML = '<option value="">-- Pilih Menu Dahulu --</option>';
-        }
-    });
+        orderItemsContainer.appendChild(itemRow);
+
+        const menuSelect = itemRow.querySelector('.menu-item-select');
+        const extraSelect = itemRow.querySelector('.extra-item-select');
+        const removeButton = itemRow.querySelector('.btn-remove-item');
+
+        menuSelect.addEventListener('change', function() {
+            const selectedMenu = this.value;
+            extraSelect.innerHTML = '<option value="">-- Pilih Tambahan --</option>';
+
+            if (extraOptions[selectedMenu]) {
+                extraOptions[selectedMenu].forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt;
+                    option.textContent = opt;
+                    extraSelect.appendChild(option);
+                });
+            }
+        });
+
+        removeButton.addEventListener('click', function() {
+            itemRow.remove();
+        });
+    }
+
+    // Add initial item row on page load
+    createOrderItemRow();
+    addOrderItemButton.addEventListener('click', createOrderItemRow);
 
     function kirimWhatsApp() {
         const nomorWA = "6285158000304"; 
 
         const nama = document.getElementById('nama').value;
         const alamat = document.getElementById('alamat').value;
-        const menu = document.getElementById('menu').value;
-        const pedas = document.getElementById('pedas').value;
-        const qty = document.getElementById('qty').value;
 
-        if (!nama || !alamat || !menu || !qty) {
-            alert("Harap lengkapi Nama, Alamat, Menu, dan Jumlah Pesanan!");
+        if (!nama || !alamat) {
+            alert("Harap lengkapi Nama dan Alamat!");
+            return;
+        }
+
+        const orderItems = document.querySelectorAll('.order-item-row');
+        if (orderItems.length === 0) {
+            alert("Harap tambahkan setidaknya satu item pesanan!");
+            return;
+        }
+
+        let orderDetails = '';
+        let allItemsValid = true;
+
+        orderItems.forEach((item, index) => {
+            const menu = item.querySelector('.menu-item-select').value;
+            const extra = item.querySelector('.extra-item-select').value;
+            const qty = item.querySelector('.qty-item-input').value;
+
+            if (!menu || !qty || parseInt(qty) < 1) {
+                alert(`Harap lengkapi Menu dan Jumlah Pesanan untuk Item #${index + 1}!`);
+                allItemsValid = false;
+                return;
+            }
+
+            orderDetails += `\n*Item #${index + 1}:*\n`;
+            orderDetails += `  - Menu: ${menu}\n`;
+            if (extra) {
+                orderDetails += `  - Tambahan: ${extra}\n`;
+            }
+            orderDetails += `  - Jumlah: ${qty} Porsi\n`;
+        });
+
+        if (!allItemsValid) {
             return;
         }
 
         const pesan = `Halo R&N Delivery, saya ingin memesan:\n\n` +
                       `*Nama:* ${nama}\n` +
                       `*Alamat:* ${alamat}\n` +
-                      `*Menu:* ${menu}\n` +
-                      `*Tambahan:* ${pedas}\n` +
-                      `*Jumlah:* ${qty} Porsi\n\n` +
+                      `${orderDetails}\n` +
                       `Mohon segera diproses ya, terima kasih!`;
 
         const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
