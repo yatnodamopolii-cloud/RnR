@@ -6,33 +6,58 @@
     <title>R&N Delivery - Pesan MIE OJO</title>
     <style>
         :root {
+            /* Light Mode Colors */
             --primary-color: #e67e22;
             --secondary-color: #2c3e50;
             --accent-color: #27ae60;
-            --bg-color: #f4f7f6;
+
+            --body-bg-color: #f4f7f6;
+            --body-text-color: var(--secondary-color);
+            --container-bg-color: #fff;
+            --header-p-color: #7f8c8d;
+            --input-border-color: #ddd;
+            --footer-text-color: #bdc3c7;
+            --box-shadow-color: rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode {
+            /* Dark Mode Colors */
+            --primary-color: #f39c12; /* Slightly brighter orange for dark mode */
+            --secondary-color: #ecf0f1; /* Light grey for text */
+            --accent-color: #2ecc71; /* Slightly brighter green */
+
+            --body-bg-color: #2c3e50; /* Dark blue/grey for background */
+            --body-text-color: var(--secondary-color);
+            --container-bg-color: #34495e; /* Darker blue/grey for container */
+            --header-p-color: #bdc3c7;
+            --input-border-color: #555;
+            --footer-text-color: #7f8c8d;
+            --box-shadow-color: rgba(0,0,0,0.3);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--secondary-color);
+            background-color: var(--body-bg-color);
+            color: var(--body-text-color);
             line-height: 1.6;
             padding: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for dark mode */
         }
 
         .container {
             max-width: 500px;
             margin: 0 auto;
-            background: #fff;
+            background: var(--container-bg-color);
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px var(--box-shadow-color);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .header {
@@ -48,7 +73,7 @@
 
         .header p {
             font-size: 14px;
-            color: #7f8c8d;
+            color: var(--header-p-color);
         }
 
         .form-group {
@@ -66,9 +91,16 @@
         select {
             width: 100%;
             padding: 12px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--input-border-color);
             border-radius: 8px;
-            font-size: 16px; 
+            font-size: 16px;
+            background-color: var(--container-bg-color); /* Ensure input background changes */
+            color: var(--body-text-color); /* Ensure input text color changes */
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: var(--header-p-color); /* Lighter placeholder text in dark mode */
         }
 
         textarea {
@@ -90,18 +122,38 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 10px; /* Added for icon if any */
         }
 
         .btn-order:hover {
             background-color: #219150;
         }
 
+        .dark-mode-toggle {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--primary-color);
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background-color: var(--accent-color);
+        }
+
         .footer {
             text-align: center;
             margin-top: 20px;
             font-size: 12px;
-            color: #bdc3c7;
+            color: var(--footer-text-color);
         }
     </style>
 </head>
@@ -110,7 +162,8 @@
 <div class="container">
     <div class="header">
         <h1>R&N Delivery</h1>
-        <p>Nikmati Kelezatan MIE OJO di Rumah Anda</p>
+        <p>Selamat datang di RnR Delivery</p> 
+        <button id="darkModeToggle" class="dark-mode-toggle">Mode Malam</button>
     </div>
 
     <form id="orderForm">
@@ -125,25 +178,27 @@
         </div>
 
         <div class="form-group">
-            <label for="menu">Pilih Varian MIE OJO</label>
+            <label for="menu">Pilih Pesanan</label>
             <select id="menu" required>
                 <option value="">-- Pilih Menu --</option>
-                <option value="MIE OJO Original">MIE OJO Original</option>
-                <option value="MIE OJO Komplit (Telur + Bakso)">MIE OJO Komplit</option>
-                <option value="MIE OJO Spesial R&N">MIE OJO Spesial R&N</option>
+                <option value="MIE OJO">MIE OJO (14000)</option>
+                <option value="MIE TEBAL">MIE TEBAL (14000)</option>
+                <option value="AYAM GEPREK">AYAM GEPREK (15000)</option>
+                <option value="BANANA ROLL">BANANA ROLL (12000)</option>
+
             </select>
         </div>
 
         <div class="form-group">
-            <label for="pedas">Tingkat Kepedasan</label>
+            <label for="pedas">Pesanan Tambahan</label>
             <select id="pedas" required>
-                <option value="Level 0 (Tidak Pedas)">Level 0 (Tidak Pedas)</option>
-                <option value="Level 1 (Santai)">Level 1 (Santai)</option>
-                <option value="Level 2 (Nendang)">Level 2 (Nendang)</option>
-                <option value="Level 3 (Huh Hah!)">Level 3 (Huh Hah!)</option>
-                <option value="Level 4 (Membara)">Level 4 (Membara)</option>
-                <option value="Level 5 (Lupakan Mantan)">Level 5 (Lupakan Mantan)</option>
+                <option value="">-- Pilih Menu Dahulu --</option>
             </select>
+        </div>
+
+        <div class="form-group">
+            <label for="qty">Jumlah Pesanan (Qty)</label>
+            <input type="number" id="qty" min="1" value="1" required>
         </div>
 
         <button type="button" class="btn-order" onclick="kirimWhatsApp()">
@@ -152,34 +207,77 @@
     </form>
 
     <div class="footer">
-        &copy; 2024 R&N Delivery. All Rights Reserved.
+        &copy; 2026 R&N Delivery. All Rights Reserved.
     </div>
 </div>
 
 <script>
+    const menuSelect = document.getElementById('menu');
+    const extraSelect = document.getElementById('pedas');
+
+    const extraOptions = {
+        "MIE OJO": ["Kentang goreng (10000)", "Kaldu (5000)", "Bawang Goreng (5000)"],
+        "MIE TEBAL": ["Kentang goreng(10000)", "Kaldu(5000)", " Bawang Goreng(5000)"],
+        "AYAM GEPREK": ["Tambah Nasi(5000)"],
+        "BANANA ROLL": ["Topping Cokelat(3000)", "Topping Coklat Keju(5000)", "Topping Tiramissu(3000)"]
+    };
+
+    menuSelect.addEventListener('change', function() {
+        const selectedMenu = this.value;
+        extraSelect.innerHTML = '<option value="">-- Pilih Tambahan --</option>';
+
+        if (extraOptions[selectedMenu]) {
+            extraOptions[selectedMenu].forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt;
+                option.textContent = opt;
+                extraSelect.appendChild(option);
+            });
+        } else {
+            extraSelect.innerHTML = '<option value="">-- Pilih Menu Dahulu --</option>';
+        }
+    });
+
     function kirimWhatsApp() {
-        const nomorWA = "6281234567890"; // Pastikan ganti ke nomor Anda
+        const nomorWA = "6285158000304"; 
 
         const nama = document.getElementById('nama').value;
         const alamat = document.getElementById('alamat').value;
         const menu = document.getElementById('menu').value;
         const pedas = document.getElementById('pedas').value;
+        const qty = document.getElementById('qty').value;
 
-        if (!nama || !alamat || !menu) {
-            alert("Harap lengkapi Nama, Alamat, dan Menu!");
+        if (!nama || !alamat || !menu || !qty) {
+            alert("Harap lengkapi Nama, Alamat, Menu, dan Jumlah Pesanan!");
             return;
         }
 
-        const pesan = `Halo R&N Delivery, saya ingin memesan MIE OJO:\n\n` +
+        const pesan = `Halo R&N Delivery, saya ingin memesan:\n\n` +
                       `*Nama:* ${nama}\n` +
                       `*Alamat:* ${alamat}\n` +
                       `*Menu:* ${menu}\n` +
-                      `*Level Pedas:* ${pedas}\n\n` +
+                      `*Tambahan:* ${pedas}\n` +
+                      `*Jumlah:* ${qty} Porsi\n\n` +
                       `Mohon segera diproses ya, terima kasih!`;
 
         const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
         window.open(url, '_blank');
     }
+
+    // Dark Mode Logic
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const body = document.body;
+
+    // Check for saved dark mode preference on page load
+    const isDarkMode = localStorage.getItem('darkMode') === 'true';
+    if (isDarkMode) {
+        body.classList.add('dark-mode');
+    }
+
+    darkModeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', body.classList.contains('dark-mode')); // Save preference
+    });
 </script>
 
 </body>
